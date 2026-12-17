@@ -10,6 +10,7 @@ import { PROJECTS_QUERY } from '@/sanity/lib/queries'
 export default function ProjectsPage() {
   const [projects, setProjects] = useState<any[]>([])
   const [selectedSemester, setSelectedSemester] = useState('All')
+  const [selectedDomain, setSelectedDomain] = useState('All')
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -35,10 +36,17 @@ export default function ProjectsPage() {
     return ['All', ...Array.from(uniqueSemesters)]
   }, [projects])
 
+  const domains = useMemo(() => {
+    const unique = new Set<string>(projects.flatMap(project => project.domains || []))
+    return ['All', ...Array.from(unique).sort()]
+  }, [projects])
+
   const filteredProjects = useMemo(() => {
-    if (selectedSemester === 'All') return projects
-    return projects.filter(project => project.semester === selectedSemester)
-  }, [projects, selectedSemester])
+    return projects.filter(project =>
+      (selectedSemester === 'All' || project.semester === selectedSemester) &&
+      (selectedDomain === 'All' || project.domains?.includes(selectedDomain))
+    )
+  }, [projects, selectedSemester, selectedDomain])
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
@@ -74,6 +82,25 @@ export default function ProjectsPage() {
               </button>
             ))}
           </div>
+
+          {domains.length > 1 && (
+            <div className="flex flex-wrap justify-center items-center gap-3 mt-6">
+              <span className="text-sm font-medium text-gray-600">Domain:</span>
+              {domains.map((domain) => (
+                <button
+                  key={domain}
+                  onClick={() => setSelectedDomain(domain)}
+                  className={`px-4 py-1.5 text-sm rounded-full transition-all font-medium ${
+                    selectedDomain === domain
+                      ? 'bg-secondary text-secondary-foreground border border-secondary'
+                      : 'bg-white border border-secondary text-gray-700 hover:bg-secondary hover:text-secondary-foreground'
+                  }`}
+                >
+                  {domain}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

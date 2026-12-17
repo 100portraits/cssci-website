@@ -83,6 +83,24 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'domains',
+      title: 'Domains',
+      type: 'array',
+      of: [{ type: 'string' }],
+      options: {
+        list: [
+          'Water & Delta',
+          'Mobility',
+          'Health',
+          'Energy',
+          'Sustainability',
+          'Design',
+          'Innovation',
+          'Built Environment',
+        ],
+      },
+    }),
+    defineField({
       name: 'tags',
       title: 'Tags',
       type: 'array',

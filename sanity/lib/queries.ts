@@ -66,6 +66,7 @@ export const PROJECTS_QUERY = groq`*[_type == "project"] | order(order asc, _cre
   hasDetailPage,
   image,
   semester,
+  domains,
   tags,
   externalLink,
   order,
